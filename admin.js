@@ -31,10 +31,25 @@
   var resetModal = document.getElementById('reset-modal');
   var detailModal = document.getElementById('detail');
   var detailBody = document.getElementById('detail-body');
+  var detailClose = document.getElementById('detail-close');
   var content = document.getElementById('content');
   var filterEl = document.getElementById('filter');
   var sortEl = document.getElementById('sort');
   var data = [];
+
+  function hideModal(el) {
+    if (!el) return;
+    el.hidden = true;
+    el.style.display = 'none';
+  }
+  function showModal(el) {
+    if (!el) return;
+    el.hidden = false;
+    el.style.display = 'grid';
+  }
+  hideModal(modal);
+  hideModal(resetModal);
+  hideModal(detailModal);
 
   function escapeHtml(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -104,14 +119,14 @@
   });
 
   document.getElementById('changepw').addEventListener('click', function () {
-    modal.hidden = false;
+    showModal(modal);
     document.getElementById('old-pw').value = '';
     document.getElementById('chg-pw').value = '';
     document.getElementById('chg-pw2').value = '';
     document.getElementById('modal-err').textContent = '';
     document.getElementById('old-pw').focus();
   });
-  document.getElementById('modal-cancel').addEventListener('click', function () { modal.hidden = true; });
+  document.getElementById('modal-cancel').addEventListener('click', function () { hideModal(modal); });
   document.getElementById('modal-save').addEventListener('click', async function () {
     var oldpw = document.getElementById('old-pw').value;
     var a = document.getElementById('chg-pw').value;
@@ -122,18 +137,18 @@
     if (a.length < 6) { errEl.textContent = 'password baru minimal 6 karakter'; return; }
     if (a !== b) { errEl.textContent = 'password baru tidak sama'; return; }
     setHash(await sha256(a));
-    modal.hidden = true;
+    hideModal(modal);
   });
 
   document.getElementById('resetpw').addEventListener('click', function () {
-    resetModal.hidden = false;
+    showModal(resetModal);
     document.getElementById('reset-code').value = '';
     document.getElementById('reset-pw').value = '';
     document.getElementById('reset-pw2').value = '';
     document.getElementById('reset-err').textContent = '';
     document.getElementById('reset-code').focus();
   });
-  document.getElementById('reset-cancel').addEventListener('click', function () { resetModal.hidden = true; });
+  document.getElementById('reset-cancel').addEventListener('click', function () { hideModal(resetModal); });
   document.getElementById('reset-save').addEventListener('click', async function () {
     var code = document.getElementById('reset-code').value.trim();
     var a = document.getElementById('reset-pw').value;
@@ -145,7 +160,21 @@
     if (a !== b) { errEl.textContent = 'password baru tidak sama'; return; }
     setHash(await sha256(a));
     markAuthed(true);
-    resetModal.hidden = true;
+    hideModal(resetModal);
+  });
+
+  if (detailClose) {
+    detailClose.addEventListener('click', function () { hideModal(detailModal); });
+  }
+  if (detailModal) {
+    detailModal.addEventListener('click', function (e) {
+      if (e.target === detailModal) hideModal(detailModal);
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      hideModal(modal); hideModal(resetModal); hideModal(detailModal);
+    }
   });
 
   function openDetail(d) {
@@ -161,10 +190,8 @@
       '<dt>Referrer</dt><dd>' + escapeHtml(d.referrer || '—') + '</dd>' +
       '<dt>UA</dt><dd>' + escapeHtml(d.ua || '—') + '</dd>' +
       '<dt>Source</dt><dd>' + escapeHtml(d.source || '—') + '</dd>';
-    detailModal.hidden = false;
+    showModal(detailModal);
   }
-  document.getElementById('detail-close').addEventListener('click', function () { detailModal.hidden = true; });
-  detailModal.addEventListener('click', function (e) { if (e.target === detailModal) detailModal.hidden = true; });
 
   function updateStats() {
     document.getElementById('st-total').textContent = data.length;
