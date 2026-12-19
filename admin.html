@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard — Credentials</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div id="gate">
+  <div class="box" id="setup-box" hidden>
+    <div class="logo">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1f6feb"/>
+        <path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="2.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2>ADMIN SETUP</h2>
+    <p class="hint">Belum ada password admin — bikin baru sekarang.</p>
+    <input id="new-pw" type="password" placeholder="password baru (min 6)">
+    <input id="new-pw2" type="password" placeholder="ulangi password">
+    <button id="setup-go">simpan password</button>
+    <div class="err" id="setup-err"></div>
+  </div>
+
+  <div class="box" id="login-box" hidden>
+    <div class="logo">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1f6feb"/>
+        <path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="2.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2>ADMIN LOGIN</h2>
+    <p class="hint">Masukkan password admin.</p>
+    <input id="pw" type="password" placeholder="password">
+    <button id="login-go">masuk</button>
+    <div class="err" id="login-err"></div>
+  </div>
+</div>
+
+<div id="modal" hidden>
+  <div class="box">
+    <h3>GANTI PASSWORD ADMIN</h3>
+    <input id="old-pw" type="password" placeholder="password lama">
+    <input id="chg-pw" type="password" placeholder="password baru (min 6)">
+    <input id="chg-pw2" type="password" placeholder="ulangi password baru">
+    <div class="actions">
+      <button id="modal-cancel">batal</button>
+      <button id="modal-save" class="primary">simpan</button>
+    </div>
+    <div class="err" id="modal-err"></div>
+  </div>
+</div>
+
+<div id="reset-modal" hidden>
+  <div class="box">
+    <h3>RESET PASSWORD ADMIN</h3>
+    <p class="hint" style="margin:0 0 14px;font-size:11px;color:#6e7681">
+      Konfirmasi kode reset untuk bikin password baru. Data capture tidak ikut terhapus.
+    </p>
+    <input id="reset-code" type="text" placeholder="kode reset (4 digit)">
+    <input id="reset-pw" type="password" placeholder="password baru (min 6)">
+    <input id="reset-pw2" type="password" placeholder="ulangi password baru">
+    <div class="actions">
+      <button id="reset-cancel">batal</button>
+      <button id="reset-save" class="primary">reset &amp; simpan</button>
+    </div>
+    <div class="err" id="reset-err"></div>
+  </div>
+</div>
+
+<div id="detail" hidden>
+  <div class="box">
+    <h3>DETAIL CAPTURE</h3>
+    <dl id="detail-body"></dl>
+    <button class="close" id="detail-close">tutup</button>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1f6feb"/>
+        <path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="2.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1>Admin Dashboard</h1>
+    </div>
+    <span class="spacer"></span>
+    <button id="refresh">refresh</button>
+    <button id="export">export JSON</button>
+    <button id="changepw">ganti pw</button>
+    <button id="resetpw">reset pw</button>
+    <button id="logout">logout</button>
+    <button id="clear" class="danger">clear all</button>
+  </header>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-label">Total capture</div>
+      <div class="stat-value" id="st-total">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Hari ini</div>
+      <div class="stat-value" id="st-today">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Unique email</div>
+      <div class="stat-value" id="st-uniq">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Terakhir masuk</div>
+      <div class="stat-value small" id="st-last">—</div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <input id="filter" placeholder="filter email / password / UA / tz ...">
+    <select id="sort">
+      <option value="newest">terbaru dulu</option>
+      <option value="oldest">terlama dulu</option>
+      <option value="email">urut email</option>
+    </select>
+  </div>
+
+  <div id="content"></div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
