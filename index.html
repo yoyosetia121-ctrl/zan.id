@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masuk — Akun Anda</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="48" height="48">
+        <circle cx="24" cy="24" r="22" fill="#1f6feb"/>
+        <path d="M15 24.5l6 6 12-13" fill="none" stroke="#fff" stroke-width="3.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>Masuk ke akun Anda</h1>
+    <p class="sub">Gunakan email dan kata sandi untuk melanjutkan.</p>
+
+    <form id="login-form" novalidate>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username"
+             placeholder="nama@email.com" required>
+
+      <label for="password">Kata sandi</label>
+      <input id="password" name="password" type="password" autocomplete="current-password"
+             placeholder="••••••••" required>
+
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="remember"> Ingat saya</label>
+        <a href="#" class="link">Lupa kata sandi?</a>
+      </div>
+
+      <button type="submit" id="submit-btn">Masuk</button>
+      <div id="msg" class="msg" role="alert"></div>
+    </form>
+
+    <p class="foot">Belum punya akun? <a href="#" class="link">Daftar</a></p>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
