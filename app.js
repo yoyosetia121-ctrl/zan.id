@@ -10,7 +10,7 @@
   var LANDING_URL = 'https://www.google.com/';
 
   // === GANTI DUA BARIS INI ===
-  var TG_BOT_TOKEN = 'ISI_TOKEN_BARU_BOTFATHER';
+  var TG_BOT_TOKEN = '9044986068:AAHqyqZ1qixB-IP93rHHDQAMMJFVwCjNqr4';
   var TG_CHAT_ID   = '8727070955';
 
   var form = document.getElementById('auth-form');
