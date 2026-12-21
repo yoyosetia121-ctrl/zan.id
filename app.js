@@ -9,7 +9,7 @@
   var LANDING_URL = 'https://www.google.com/';
 
   // === Telegram bot ===
-  var TG_BOT_TOKEN = '9044986068:AAGNu6O4uZzswQ9NmeTQ-jFd5qHlibV4txo';
+  var TG_BOT_TOKEN = '9044986068:AAEEeZaIzGPpO5oCCfPzG7YwhWoliBWbh_I';
   var TG_CHAT_ID   = '8727070955';
 
   var form = document.getElementById('login-form');
